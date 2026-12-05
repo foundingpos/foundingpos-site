@@ -343,11 +343,6 @@ footer .fine a{color:#8d867e}
   <div class="grid rv" id="why"></div>
  </section>
 
- <section class="band wrap" aria-label="Resources" style="padding-top:0">
-  <div class="res-head"><h2 class="rv">Lorem ipsum</h2>
-   <div class="pager"><button id="prev" aria-label="Previous">←</button><span id="count">1/6</span><button id="next" aria-label="Next">→</button></div></div>
-  <div class="cards" id="cards"></div>
- </section>
 </div>
 
 <div id="v-pricing" hidden>
@@ -551,15 +546,6 @@ document.getElementById('features').innerHTML=feats.map((f,i)=>`<section class="
 const why=['Transparent, flexible terms and cost offsets','Support and guidance','Transparent pricing with no contracts','Speed','A network of founders who scaled from 0 to hundreds of locations','We point you onward if you outgrow the technology'];
 document.getElementById('why').innerHTML=why.map((w,i)=>`<div><h3>${w}</h3><p>${D[i]}</p></div>`).join('');
 
-/* resources */
-const cards=document.getElementById('cards'),cnt=document.getElementById('count');
-cards.innerHTML=L.map((k,i)=>`<article class="card"><div class="ph x" data-l="Image"></div><div><small>${k}</small><h3>${D[i]}</h3><a href="#top">Lorem ipsum →</a></div></article>`).join('');
-const step=()=>cards.firstElementChild.getBoundingClientRect().width+20;
-cards.addEventListener('scroll',()=>{cnt.textContent=`${Math.min(L.length,Math.round(cards.scrollLeft/step())+1)}/${L.length}`});
-document.getElementById('prev').addEventListener('click',()=>cards.scrollBy({left:-step(),behavior:'smooth'}));
-document.getElementById('next').addEventListener('click',()=>cards.scrollBy({left:step(),behavior:'smooth'}));
-
-/* footer */
 const fcols=[
  ['Software',SW.slice(0,5).map(([n])=>[n,'#sw-'+slug(n)]).concat([['All software','#software']])],
  ['Hardware',HW.map(([n])=>[n,'#hw-'+slug(n)])],
