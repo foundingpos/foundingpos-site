@@ -44,14 +44,14 @@ p{margin:0}
 
 /* header */
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:24px;height:72px}
+.nav-in{display:flex;align-items:center;gap:clamp(24px,4vw,56px);height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:none}
 .logo .mark{height:52px;width:auto;aspect-ratio:590.6/370.8;flex:none;display:block}
 footer .logo .mark{height:64px}
 .logo span{white-space:nowrap}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:1}
 .menu>li>button,.menu>li>a{font:500 15px var(--body);color:var(--ink);background:none;border:0;padding:0 12px;min-height:44px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
-.menu>li>button:hover,.menu>li.open>button,.menu>li>a:hover,.menu>li>a[aria-current=page]{background:var(--stone)}
+.menu>li>button:hover,.menu>li.open>button,.menu>li>a:hover,.menu>li>a[aria-current=page],.menu>li>button[aria-current=page]{background:var(--stone)}
 .menu>li>button svg{transition:transform .2s}.menu>li.open>button svg{transform:rotate(180deg)}
 .acts{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .login{font-weight:500;font-size:15px;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:999px}
@@ -166,6 +166,50 @@ th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
 th{font-size:14px;color:var(--mute);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 
+
+/* product docs pages: early-web "docs" feel */
+.docs{--chrome:light-dark(#d4d0c8,#2b2824);--hi:light-dark(#fff,#4a4540);--lo:light-dark(#7b756c,#0d0c0b);--doc:light-dark(#fff,#1a1816);
+ font-family:Verdana,Tahoma,Geneva,sans-serif;padding-block:28px 72px}
+.win{background:var(--chrome);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:1px 1px 0 #141210;padding:3px}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#141210,#c8371e);color:#fff;font:700 13px Tahoma,Verdana,sans-serif;padding:4px 4px 4px 8px;min-height:26px}
+.tb i{display:flex;gap:2px;font-style:normal}
+.tb i b{width:18px;height:16px;display:grid;place-items:center;background:var(--chrome);color:var(--ink);font:700 10px/1 Tahoma,sans-serif;border:1.5px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}
+.addr{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:14px;font-size:13px}
+.addr .fld{flex:1;background:var(--doc);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:4px 8px;font:13px Verdana,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.side{position:sticky;top:88px}
+.tree{list-style:none;margin:0;padding:6px;background:var(--doc);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);margin-top:3px}
+.tree a{display:flex;align-items:center;gap:8px;padding:7px 8px;text-decoration:none;font-size:14px;min-height:36px}
+.tree a::before{content:"";flex:none;width:9px;height:11px;border:1.5px solid currentColor;border-radius:1px;background:linear-gradient(currentColor,currentColor) 2px 3px/4px 1px no-repeat,linear-gradient(currentColor,currentColor) 2px 5.5px/4px 1px no-repeat}
+.tree a:hover{text-decoration:underline}
+.tree a.on{background:#141210;color:#fff;outline:1px dotted #fff;outline-offset:-3px}
+.docs-main{display:grid;gap:16px}
+.doc{background:var(--doc);margin-top:3px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:clamp(18px,3vw,32px)}
+.doc h1{font-size:clamp(32px,4vw,48px)}
+.doc h2{font-size:clamp(24px,2.6vw,32px)}
+.doc p{font-size:15px;line-height:1.7;max-width:68ch;margin-top:12px}
+.doc .lead{font-weight:700;font-size:16px}
+.doc .ph{aspect-ratio:16/8;margin-top:18px;border-radius:0;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.doc a{color:var(--brick)}
+.totop{font-size:13px!important}
+.sec{scroll-margin-top:88px}
+.cmp{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+.cmp th,.cmp td{border:1px solid var(--lo);padding:8px 10px;text-align:left}
+.cmp thead th{background:var(--chrome);font-weight:700}
+.cmp td.c{text-align:center;color:var(--mute)}
+.r-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;margin-top:16px;background:var(--chrome);color:var(--ink);font:700 14px Tahoma,Verdana,sans-serif;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:1px 1px 0 #141210;cursor:pointer}
+.r-btn:active{border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.status{display:flex;gap:4px;font-size:12px}
+.status span{flex:1;padding:3px 8px;border:1.5px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.status span+span{flex:0 0 auto}
+@media(max-width:860px){
+ .docs-grid{grid-template-columns:1fr}
+ .side{position:sticky;top:72px;z-index:10}
+ .tree{display:flex;overflow-x:auto;gap:4px;white-space:nowrap;scrollbar-width:thin}
+ .tree li{flex:none}
+ .sec{scroll-margin-top:190px}
+}
+
 /* cta + footer */
 .cta{background:var(--brick);color:var(--brick-ink);text-align:center}
 .cta h2{font-size:clamp(30px,4.4vw,50px);max-width:18ch;margin:0 auto}
@@ -248,7 +292,6 @@ footer .fine a{color:#8d867e}
  #lead{grid-template-columns:1fr}
  .fgrid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:440px){.nav .logo span{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -261,7 +304,7 @@ footer .fine a{color:#8d867e}
 
 <header class="nav">
  <div class="wrap nav-in">
-  <a class="logo" href="#top" aria-label="Founding POS home"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg><span>Founding POS</span></a>
+  <a class="logo" href="#top" aria-label="Founding POS home"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg></a>
   <ul class="menu" id="menu"></ul>
   <div class="acts">
    <a class="login" href="https://www.paymentshub.com/" target="_blank" rel="noopener">Log in</a>
@@ -355,6 +398,9 @@ footer .fine a{color:#8d867e}
  </section>
 </div>
 
+<div id="v-software" hidden></div>
+<div id="v-hardware" hidden></div>
+
  <section class="band cta">
   <div class="wrap">
    <h2 class="rv">Excepteur sint occaecat cupidatat non proident.</h2>
@@ -366,7 +412,7 @@ footer .fine a{color:#8d867e}
 
 <footer>
  <div class="wrap">
-  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg><span>Founding POS</span></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
   <div class="fine"><span>© 2026 Founding POS (placeholder name)</span><span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span></div>
  </div>
 </footer>
@@ -401,8 +447,7 @@ const SUBMIT_URL='https://script.google.com/macros/s/AKfycbyTi05NODzQzCNIuFLB_nj
 
 const L=['Lorem ipsum','Dolor sit amet','Consectetur','Adipiscing elit','Sed eiusmod','Tempor incidunt'];
 const D=['Ut labore et dolore magna aliqua.','Quis nostrud exercitation ullamco.','Duis aute irure dolor in velit.','Excepteur sint occaecat cupidatat.','Sunt in culpa qui officia deserunt.','Nemo enim ipsam voluptatem quia.'];
-const menus=[
- {k:'software',n:'Software',t:'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.',items:[
+const SW=[
   ['Invoices','Send one-time or recurring invoices and get paid online.'],
   ['Virtual Terminal','Take phone and online orders from any web browser.'],
   ['Funding','Control when and how your deposits arrive.'],
@@ -410,12 +455,17 @@ const menus=[
   ['Customer Management','Keep tabs on customers and get paid through your merchant portal.'],
   ['Employees','Add staff and choose who can take payments.'],
   ['Reporting','See your sales as they happen.'],
-  ['Tap to Pay on iPhone','Take contactless payments with just an iPhone.']]},
- {k:'hardware',n:'Hardware',t:'Ut enim ad minim veniam, quis nostrud exercitation ullamco.',items:[
+  ['Tap to Pay on iPhone','Take contactless payments with just an iPhone.']];
+const HW=[
   ['Smart Point of Sale','Countertop POS systems with two screens.'],
   ['Smart Terminals','Payment devices for the counter or on the go.'],
   ['Mobile Readers','Card readers that connect wirelessly to your phone or tablet.'],
-  ['Compare Hardware','Find the device that fits your business.']]},
+  ['Compare Hardware','Find the device that fits your business.']];
+const slug=t=>t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const menus=[
+ {k:'product',n:'Product',t:'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.',items:[
+  ['Software','Invoices, inventory, reporting, Tap to Pay and more.','#software'],
+  ['Hardware','Smart point of sale, smart terminals and mobile readers.','#hardware']]},
  {k:'services',n:'Services',t:'Duis aute irure dolor in reprehenderit in voluptate velit.',items:L.map((l,i)=>[l,D[i]])},
  {k:'pricing',n:'Pricing',href:'#pricing'},
  {k:'company',n:'Company',t:'Excepteur sint occaecat cupidatat non proident, sunt in culpa.',items:[
@@ -426,7 +476,7 @@ menu.innerHTML=menus.map(m=>m.href?`<li><a href="${m.href}" data-view="${m.k}">$
  `<li class="has"><button aria-expanded="false" aria-controls="m-${m.k}">${m.n}${chev}</button>
  <div class="mega" id="m-${m.k}"><div class="mega-in">
   <div class="lede"><h3>${m.n}</h3><p>${m.t}</p></div>
-  <ul class="items">${m.items.map(([b,s])=>`<li><a href="#top"><b>${b}</b><span>${s}</span></a></li>`).join('')}</ul>
+  <ul class="items">${m.items.map(([b,s,h])=>`<li><a href="${h||'#top'}"><b>${b}</b><span>${s}</span></a></li>`).join('')}</ul>
   <div class="ph x" data-l="Image"></div>
  </div></div></li>`).join('');
 const lis=[...menu.querySelectorAll('li.has')];
@@ -443,12 +493,48 @@ const burger=document.getElementById('burger');
 burger.addEventListener('click',()=>{const s=menu.classList.toggle('show');burger.setAttribute('aria-expanded',s)});
 menu.addEventListener('click',e=>{if(e.target.closest('.items a,li>a')){menu.classList.remove('show');close()}});
 
-/* views: home and #pricing */
-const vHome=document.getElementById('v-home'),vPrice=document.getElementById('v-pricing'),pLink=menu.querySelector('[data-view=pricing]');
-const route=()=>{const p=location.hash==='#pricing';vHome.hidden=p;vPrice.hidden=!p;
- p?pLink.setAttribute('aria-current','page'):pLink.removeAttribute('aria-current');
- document.title=p?'Founding POS — Pricing':'Founding POS — Home';
- if(p||location.hash==='#top'||!location.hash)window.scrollTo(0,0);
+
+/* Software and Hardware: one long docs page each */
+const btns='<i aria-hidden="true"><b>_</b><b>□</b><b>×</b></i>';
+const lorem='Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+const cmpRows=['Chip (dip)','Contactless (tap)','Magstripe (swipe)','PIN debit and EBT','Built-in barcode scanner','Built-in receipt printer','Customer-facing screen','Works wirelessly','Network','Price'];
+const cmpTable=()=>`<div class="scroll"><table class="cmp"><thead><tr><th>Feature</th>${HW.slice(0,3).map(h=>`<th>${h[0]}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(r=>`<tr><th scope="row">${r}</th>${HW.slice(0,3).map(()=>'<td class="c">to confirm</td>').join('')}</tr>`).join('')}</tbody></table></div><p class="totop" style="color:var(--mute)">Device details still to be confirmed.</p>`;
+function docsPage(key,title,items){
+ const pre=key==='software'?'sw-':'hw-';
+ return `<section class="docs wrap" aria-label="${title}">
+ <div class="win addr"><span>Address</span><div class="fld" id="url-${key}">https://foundingpos.com/${key}</div></div>
+ <div class="docs-grid">
+  <nav class="side win" aria-label="${title} topics"><div class="tb"><span>${title}</span>${btns}</div>
+   <ul class="tree">${items.map(([n])=>`<li><a href="#${pre}${slug(n)}" data-k="${pre}${slug(n)}">${n}</a></li>`).join('')}</ul></nav>
+  <div class="docs-main">
+   <div class="win"><div class="tb"><span>${title}: overview</span>${btns}</div><div class="doc"><h1>${title}</h1><p>${lorem}</p></div></div>
+   ${items.map(([n,d])=>`<section class="win sec" id="${pre}${slug(n)}"><div class="tb"><span>${n}</span>${btns}</div><div class="doc">
+    <h2>${n}</h2><p class="lead">${d}</p><p>${lorem}</p>${n==='Compare Hardware'?cmpTable():`<div class="ph x" data-l="Screenshot"></div>`}
+    <p class="totop"><a href="#${key}">Back to top ↑</a></p></div></section>`).join('')}
+   <div class="win"><div class="tb"><span>Next step</span>${btns}</div><div class="doc"><h2>Lorem ipsum dolor sit amet.</h2><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p><button class="r-btn" data-demo>Get a demo</button></div></div>
+   <div class="win status"><span>Done</span><span>${items.length} topics</span></div>
+  </div>
+ </div></section>`}
+const vSw=document.getElementById('v-software'),vHw=document.getElementById('v-hardware');
+vSw.innerHTML=docsPage('software','Software',SW);
+vHw.innerHTML=docsPage('hardware','Hardware',HW);
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;
+ const id=en.target.id,key=id.startsWith('sw-')?'software':'hardware',view=key==='software'?vSw:vHw;
+ view.querySelectorAll('.tree a').forEach(a=>{const on=a.dataset.k===id;a.classList.toggle('on',on);if(on&&!matchMedia('(min-width:861px)').matches){const t=a.closest('.tree');t.scrollTo({left:a.offsetLeft-t.offsetLeft-8,behavior:'smooth'})}});
+ document.getElementById('url-'+key).textContent=`https://foundingpos.com/${key}#${id.slice(3)}`}),{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('.docs .sec').forEach(x=>spy.observe(x));
+
+/* views: home, #pricing, #software, #hardware */
+const vHome=document.getElementById('v-home'),vPrice=document.getElementById('v-pricing'),pLink=menu.querySelector('[data-view=pricing]'),prodBtn=menu.querySelector('[aria-controls=m-product]');
+const viewOf=h=>h==='#pricing'?'pricing':(h==='#software'||h.startsWith('#sw-'))?'software':(h==='#hardware'||h.startsWith('#hw-'))?'hardware':'home';
+const titles={home:'Home',pricing:'Pricing',software:'Software',hardware:'Hardware'};
+const route=()=>{const h=location.hash,v=viewOf(h);
+ vHome.hidden=v!=='home';vPrice.hidden=v!=='pricing';vSw.hidden=v!=='software';vHw.hidden=v!=='hardware';
+ v==='pricing'?pLink.setAttribute('aria-current','page'):pLink.removeAttribute('aria-current');
+ (v==='software'||v==='hardware')?prodBtn.setAttribute('aria-current','page'):prodBtn.removeAttribute('aria-current');
+ document.title='Founding POS — '+titles[v];
+ if(/^#(sw|hw)-/.test(h)){const el=document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+ else if(v!=='home'||h==='#top'||!h)window.scrollTo(0,0);
  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))};
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 addEventListener('hashchange',route);
@@ -471,8 +557,8 @@ restart();
 
 /* checkered feature rows */
 const feats=[
- {c:['Invoices','Inventory','Reporting','Tap to Pay'],h:'Software',a:'Explore the software',href:'#top'},
- {c:['Smart Point of Sale','Smart Terminals','Mobile Readers'],h:'Hardware',a:'Explore the hardware',href:'#top'},
+ {c:['Invoices','Inventory','Reporting','Tap to Pay'],h:'Software',a:'Explore the software',href:'#software'},
+ {c:['Smart Point of Sale','Smart Terminals','Mobile Readers'],h:'Hardware',a:'Explore the hardware',href:'#hardware'},
  {c:['Traditional processing','Cash discounting','Dual pricing'],h:'Pricing, including zero-fee programs',a:'See pricing',href:'#pricing'},
  {c:['Support and guidance','Founder network','Peer benchmarks'],h:'Guidance and a network of founders',a:'Lorem ipsum dolor',href:'#top'}];
 document.getElementById('features').innerHTML=feats.map((f,i)=>`<section class="feat band"><div class="wrap">
@@ -494,7 +580,13 @@ document.getElementById('prev').addEventListener('click',()=>cards.scrollBy({lef
 document.getElementById('next').addEventListener('click',()=>cards.scrollBy({left:step(),behavior:'smooth'}));
 
 /* footer */
-document.getElementById('fgrid').insertAdjacentHTML('beforeend',menus.map(m=>`<div><h4>${m.n}</h4><ul>${m.href?`<li><a href="${m.href}">See pricing</a></li>`:m.items.slice(0,5).map(([b])=>`<li><a href="#top">${b}</a></li>`).join('')}</ul></div>`).join(''));
+const fcols=[
+ ['Software',SW.slice(0,5).map(([n])=>[n,'#sw-'+slug(n)]).concat([['All software','#software']])],
+ ['Hardware',HW.map(([n])=>[n,'#hw-'+slug(n)])],
+ ['Services',L.slice(0,5).map(n=>[n,'#top'])],
+ ['Pricing',[['See pricing','#pricing']]],
+ ['Company',[['Reliability & Stability','#top'],['Integrations','#top'],['Learn','#top']]]];
+document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`).join(''));
 
 /* demo drawer */
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),form=document.getElementById('lead'),done=document.getElementById('done');
