@@ -26,7 +26,7 @@ html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 body.lock{overflow:hidden}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-family:var(--disp);font-weight:900;letter-spacing:-.02em}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-family:var(--disp);font-weight:900;letter-spacing:.01em}
 p{margin:0}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
@@ -72,7 +72,7 @@ footer .logo .mark{height:64px}
 
 /* hero + stage */
 .hero{text-align:center;padding:clamp(56px,8vw,104px) 0 clamp(36px,5vw,56px)}
-.hero h1{font-size:clamp(38px,6vw,76px);max-width:15ch;margin:0 auto;letter-spacing:.02em}
+.hero h1{font-size:clamp(38px,6vw,76px);max-width:16ch;margin:0 auto;letter-spacing:.04em}
 .hero .sub{margin:22px auto 0;font-size:clamp(17px,1.6vw,20px)}
 .hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .stage{position:relative;border-radius:28px;padding:clamp(20px,4vw,56px) 0 0;overflow:hidden;background:var(--ph2)}
@@ -124,7 +124,7 @@ button.more{background:none;border:0;border-bottom:2px solid var(--brick);color:
 .why .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border-top:2px solid var(--ink)}
 .why .grid div{padding:24px 24px 28px 0;border-bottom:1px solid var(--line)}
 .why .grid div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
-.why h3{font-family:var(--body);font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.why h3{font-family:var(--body);font-weight:800;font-size:19px;letter-spacing:.01em;line-height:1.25}
 .why p{color:var(--mute);font-size:15px;margin-top:8px}
 
 /* resources */
@@ -234,7 +234,7 @@ footer .fine a{color:#8d867e}
 .drawer.on{transform:none;visibility:visible}.drawer.on+.scrim,.scrim.on{opacity:1;visibility:visible}
 .d-in{padding:28px clamp(20px,4vw,40px) 40px;position:relative;min-height:100%}
 .d-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(28px,6vh,64px)}
-.d-top h2{font-size:20px;text-transform:uppercase;letter-spacing:0}
+.d-top h2{font-size:20px;text-transform:uppercase;letter-spacing:.01em}
 .close{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font:800 14px var(--body);text-transform:uppercase;cursor:pointer;min-height:44px}
 .close i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1}
 #lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 18px}
