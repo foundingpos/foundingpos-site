@@ -113,6 +113,7 @@ footer .logo .mark{height:64px}
 .feat .sub{margin-top:16px}
 .more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--brick);padding-bottom:3px;min-height:32px;transition:gap .2s}
 .more:hover{gap:12px}
+button.more{background:none;border:0;border-bottom:2px solid var(--brick);color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0 0 3px}
 .feat .ph{aspect-ratio:5/4;border-radius:20px}
 
 /* why us */
@@ -216,7 +217,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
 .cta p{margin:16px auto 28px;max-width:56ch;opacity:.9;font-size:17px}
 .cta .btn{background:#fff;color:#141210;border-color:#fff}
 footer{background:light-dark(#141210,#0e0d0b);color:#e9e5df;padding:64px 0 28px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(5,minmax(0,1fr));gap:28px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
+footer .flink{background:none;border:0;padding:0;color:#b5aea5;font:inherit;font-size:14px;cursor:pointer;text-align:left}footer .flink:hover{color:#fff}
 footer h4{margin:0 0 12px;font-size:15px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer ul a{text-decoration:none;color:#b5aea5;font-size:14px}footer ul a:hover{color:#fff}
@@ -467,12 +469,10 @@ const menus=[
   ['Software','Invoices, inventory, reporting, Tap to Pay and more.','#software'],
   ['Hardware','Smart point of sale, smart terminals and mobile readers.','#hardware']]},
  {k:'services',n:'Always Included Services',t:'Duis aute irure dolor in reprehenderit in voluptate velit.',items:L.map((l,i)=>[l,D[i]])},
- {k:'pricing',n:'Pricing',href:'#pricing'},
- {k:'company',n:'Company',t:'Excepteur sint occaecat cupidatat non proident, sunt in culpa.',items:[
-  ['Reliability & Stability',D[0]],['Integrations',D[1]],['Learn',D[2]]]}];
+ {k:'pricing',n:'Pricing',demo:true}];
 const chev='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 const menu=document.getElementById('menu');
-menu.innerHTML=menus.map(m=>m.href?`<li><a href="${m.href}" data-view="${m.k}">${m.n}</a></li>`:
+menu.innerHTML=menus.map(m=>m.demo?`<li><button data-demo data-view="${m.k}">${m.n}</button></li>`:m.href?`<li><a href="${m.href}" data-view="${m.k}">${m.n}</a></li>`:
  `<li class="has"><button aria-expanded="false" aria-controls="m-${m.k}">${m.n}${chev}</button>
  <div class="mega" id="m-${m.k}"><div class="mega-in">
   <div class="lede"><h3>${m.n}</h3><p>${m.t}</p></div>
@@ -559,12 +559,12 @@ restart();
 const feats=[
  {c:['Invoices','Inventory','Reporting','Tap to Pay'],h:'Software',a:'Explore the software',href:'#software'},
  {c:['Smart Point of Sale','Smart Terminals','Mobile Readers'],h:'Hardware',a:'Explore the hardware',href:'#hardware'},
- {c:['Traditional processing','Cash discounting','Dual pricing'],h:'Pricing, including zero-fee programs',a:'See pricing',href:'#pricing'},
+ {c:['Traditional processing','Cash discounting','Dual pricing'],h:'Pricing, including zero-fee programs',a:'See pricing',demo:true},
  {c:['Support and guidance','Founder network','Peer benchmarks'],h:'Guidance and a network of founders',a:'Lorem ipsum dolor',href:'#top'}];
 document.getElementById('features').innerHTML=feats.map((f,i)=>`<section class="feat band"><div class="wrap">
  <div class="txt rv"><ul class="chips">${f.c.map(c=>`<li>${c}</li>`).join('')}</ul><h2>${f.h}</h2>
  <p class="sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
- <a class="more" href="${f.href}">${f.a} <span aria-hidden="true">→</span></a></div>
+ ${f.demo?`<button class="more" data-demo>${f.a} <span aria-hidden="true">→</span></button>`:`<a class="more" href="${f.href}">${f.a} <span aria-hidden="true">→</span></a>`}</div>
  <div class="ph x rv" data-l="Image ${i+1}"></div></div></section>`).join('');
 
 /* why us: points from the brand doc, body text still filler */
@@ -584,9 +584,8 @@ const fcols=[
  ['Software',SW.slice(0,5).map(([n])=>[n,'#sw-'+slug(n)]).concat([['All software','#software']])],
  ['Hardware',HW.map(([n])=>[n,'#hw-'+slug(n)])],
  ['Always Included Services',L.slice(0,5).map(n=>[n,'#top'])],
- ['Pricing',[['See pricing','#pricing']]],
- ['Company',[['Reliability & Stability','#top'],['Integrations','#top'],['Learn','#top']]]];
-document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`).join(''));
+ ['Pricing',[['See pricing',null]]]];
+document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>u?`<li><a href="${u}">${n}</a></li>`:`<li><button class="flink" data-demo>${n}</button></li>`).join('')}</ul></div>`).join(''));
 
 /* demo drawer */
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),form=document.getElementById('lead'),done=document.getElementById('done');
