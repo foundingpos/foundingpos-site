@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- remove at launch -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>Founding POS — Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +46,9 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:none}
-.logo i{height:30px;padding:0 8px;border-radius:7px;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1}
+.logo .mark{height:52px;width:auto;aspect-ratio:590.6/370.8;flex:none;display:block}
+footer .logo .mark{height:64px}
+.logo span{white-space:nowrap}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:1}
 .menu>li>button,.menu>li>a{font:500 15px var(--body);color:var(--ink);background:none;border:0;padding:0 12px;min-height:44px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
 .menu>li>button:hover,.menu>li.open>button,.menu>li>a:hover,.menu>li>a[aria-current=page]{background:var(--stone)}
@@ -239,6 +242,7 @@ footer .fine a{color:#8d867e}
 @media(max-width:600px){
  .acts .demo{padding:0 14px;font-size:14px}
  .nav-in{gap:10px}.logo{gap:8px}.logo span{font-size:17px}.acts{gap:4px}
+ .nav .logo .mark{height:46px}
  .stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}
  .why .grid,.ticks{grid-template-columns:1fr}
  #lead{grid-template-columns:1fr}
@@ -249,10 +253,15 @@ footer .fine a{color:#8d867e}
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <path id="fp-word" d="M59.9 150.45V164.15H31.3V178.95H52.7V192.25H31.3V220.65H14.2V150.45ZM72.0 185.35Q72.0 175.05 76.85 166.85Q81.7 158.65 89.95 154.05Q98.2 149.45 108.1 149.45Q118.0 149.45 126.25 154.05Q134.5 158.65 139.25 166.85Q144.0 175.05 144.0 185.35Q144.0 195.65 139.2 203.9Q134.4 212.15 126.2 216.75Q118.0 221.35 108.1 221.35Q98.2 221.35 89.95 216.75Q81.7 212.15 76.85 203.9Q72.0 195.65 72.0 185.35ZM126.6 185.35Q126.6 176.05 121.55 170.5Q116.5 164.95 108.1 164.95Q99.6 164.95 94.55 170.45Q89.5 175.95 89.5 185.35Q89.5 194.65 94.55 200.2Q99.6 205.75 108.1 205.75Q116.5 205.75 121.55 200.15Q126.6 194.55 126.6 185.35ZM176.3 150.45V192.45Q176.3 198.75 179.4 202.15Q182.5 205.55 188.5 205.55Q194.5 205.55 197.7 202.15Q200.9 198.75 200.9 192.45V150.45H218.0V192.35Q218.0 201.75 214.0 208.25Q210.0 214.75 203.25 218.05Q196.5 221.35 188.2 221.35Q179.9 221.35 173.35 218.1Q166.8 214.85 163.0 208.3Q159.2 201.75 159.2 192.35V150.45ZM298.8 220.65H281.7L253.1 177.35V220.65H236.0V150.45H253.1L281.7 193.95V150.45H298.8ZM380.3 185.55Q380.3 195.85 375.75 203.85Q371.2 211.85 362.85 216.25Q354.5 220.65 343.5 220.65H317.2V150.45H343.5Q354.6 150.45 362.9 154.85Q371.2 159.25 375.75 167.2Q380.3 175.15 380.3 185.55ZM362.9 185.55Q362.9 175.85 357.5 170.45Q352.1 165.05 342.4 165.05H334.3V205.85H342.4Q352.1 205.85 357.5 200.55Q362.9 195.25 362.9 185.55ZM413.0 150.45V220.65H395.9V150.45ZM494.2 220.65H477.1L448.5 177.35V220.65H431.4V150.45H448.5L477.1 193.95V150.45H494.2ZM559.2 172.65Q557.3 169.15 553.75 167.3Q550.2 165.45 545.4 165.45Q537.1 165.45 532.1 170.9Q527.1 176.35 527.1 185.45Q527.1 195.15 532.35 200.6Q537.6 206.05 546.8 206.05Q553.1 206.05 557.45 202.85Q561.8 199.65 563.8 193.65H542.1V181.05H579.3V196.95Q577.4 203.35 572.85 208.85Q568.3 214.35 561.3 217.75Q554.3 221.15 545.5 221.15Q535.1 221.15 526.95 216.6Q518.8 212.05 514.25 203.95Q509.7 195.85 509.7 185.45Q509.7 175.05 514.25 166.9Q518.8 158.75 526.9 154.2Q535.0 149.65 545.4 149.65Q558.0 149.65 566.65 155.75Q575.3 161.85 578.1 172.65Z"/>
+ <mask id="fp-knock" maskUnits="userSpaceOnUse" x="0" y="0" width="590.6" height="370.8"><rect width="590.6" height="370.8" fill="#fff"/><rect y="141.2" width="9999" height="88.5" fill="#000"/><use href="#fp-word" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"/></mask>
+ <symbol id="fp-logo" viewBox="0 0 590.6 370.8"><rect x="111" y="11" width="348.8" height="348.8" rx="22" fill="none" stroke="currentColor" stroke-width="4.8" stroke-dasharray="22 14" mask="url(#fp-knock)"/><use href="#fp-word" fill="currentColor"/></symbol>
+</defs></svg>
 
 <header class="nav">
  <div class="wrap nav-in">
-  <a class="logo" href="#top" aria-label="Founding POS home"><i>FOUNDING</i><span>Founding POS</span></a>
+  <a class="logo" href="#top" aria-label="Founding POS home"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg><span>Founding POS</span></a>
   <ul class="menu" id="menu"></ul>
   <div class="acts">
    <a class="login" href="https://www.paymentshub.com/" target="_blank" rel="noopener">Log in</a>
@@ -357,7 +366,7 @@ footer .fine a{color:#8d867e}
 
 <footer>
  <div class="wrap">
-  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><i>FOUNDING</i><span>Founding POS</span></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><svg class="mark" viewBox="0 0 590.6 370.8" aria-hidden="true"><use href="#fp-logo"/></svg><span>Founding POS</span></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
   <div class="fine"><span>© 2026 Founding POS (placeholder name)</span><span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span></div>
  </div>
 </footer>
