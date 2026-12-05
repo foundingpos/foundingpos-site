@@ -60,7 +60,7 @@ footer .logo .mark{height:64px}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
 .mega{position:absolute;left:0;right:0;top:72px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgb(0 0 0/.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
 .open>.mega{opacity:1;visibility:visible;transform:none}
-.mega-in{display:grid;grid-template-columns:1fr 2fr 1fr;gap:40px;padding:36px max(5vw,16px);max-width:1240px;margin:0 auto}
+.mega-in{display:grid;grid-template-columns:3fr 1fr;gap:40px;padding:36px max(5vw,16px);max-width:1240px;margin:0 auto}
 .mega h3{font-size:26px;margin-bottom:10px}
 .mega .lede p{color:var(--mute);font-size:15px}
 .items{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;list-style:none;margin:0;padding:0;align-content:start}
@@ -462,7 +462,6 @@ const menu=document.getElementById('menu');
 menu.innerHTML=menus.map(m=>m.ext?(LINKEDIN_URL?`<li><a href="${LINKEDIN_URL}" target="_blank" rel="noopener">${m.n}</a></li>`:`<li><button type="button" class="inert">${m.n}</button></li>`):m.demo?`<li><button data-demo data-view="${m.k}">${m.n}</button></li>`:m.href?`<li><a href="${m.href}" data-view="${m.k}">${m.n}</a></li>`:
  `<li class="has"><button aria-expanded="false" aria-controls="m-${m.k}">${m.n}${chev}</button>
  <div class="mega" id="m-${m.k}"><div class="mega-in">
-  <div class="lede"><h3>${m.n}</h3><p>${m.t}</p></div>
   <ul class="items">${m.items.map(([b,s,h])=>`<li><a href="${h||'#top'}"><b>${b}</b><span>${s}</span></a></li>`).join('')}</ul>
   <div class="ph x" data-l="Image"></div>
  </div></div></li>`).join('');
