@@ -45,12 +45,12 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:none}
-.logo i{width:30px;height:30px;border-radius:8px;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}
+.logo i{height:30px;padding:0 8px;border-radius:7px;border:2px dashed currentColor;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:1}
 .menu>li>button,.menu>li>a{font:500 15px var(--body);color:var(--ink);background:none;border:0;padding:0 12px;min-height:44px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
 .menu>li>button:hover,.menu>li.open>button,.menu>li>a:hover,.menu>li>a[aria-current=page]{background:var(--stone)}
 .menu>li>button svg{transition:transform .2s}.menu>li.open>button svg{transform:rotate(180deg)}
-.acts{display:flex;align-items:center;gap:8px;flex:none}
+.acts{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .login{font-weight:500;font-size:15px;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:999px}
 .login:hover{background:var(--stone)}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
@@ -238,11 +238,13 @@ footer .fine a{color:#8d867e}
 }
 @media(max-width:600px){
  .acts .demo{padding:0 14px;font-size:14px}
+ .nav-in{gap:10px}.logo{gap:8px}.logo span{font-size:17px}.acts{gap:4px}
  .stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}
  .why .grid,.ticks{grid-template-columns:1fr}
  #lead{grid-template-columns:1fr}
  .fgrid{grid-template-columns:1fr 1fr}
 }
+@media(max-width:440px){.nav .logo span{display:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -250,7 +252,7 @@ footer .fine a{color:#8d867e}
 
 <header class="nav">
  <div class="wrap nav-in">
-  <a class="logo" href="#top" aria-label="Founding POS home (placeholder logo)"><i>LOGO</i><span>Founding POS</span></a>
+  <a class="logo" href="#top" aria-label="Founding POS home"><i>FOUNDING</i><span>Founding POS</span></a>
   <ul class="menu" id="menu"></ul>
   <div class="acts">
    <a class="login" href="https://www.paymentshub.com/" target="_blank" rel="noopener">Log in</a>
@@ -355,7 +357,7 @@ footer .fine a{color:#8d867e}
 
 <footer>
  <div class="wrap">
-  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><i>LOGO</i><span>Founding POS</span></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+  <div class="fgrid" id="fgrid"><div><a class="logo" href="#top"><i>FOUNDING</i><span>Founding POS</span></a><p style="color:#b5aea5;margin-top:14px;max-width:30ch;font-size:15px">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
   <div class="fine"><span>© 2026 Founding POS (placeholder name)</span><span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span></div>
  </div>
 </footer>
