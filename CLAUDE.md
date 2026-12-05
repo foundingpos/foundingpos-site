@@ -1,6 +1,7 @@
 # Founding POS website: notes for Claude
 
 - Single static page: `site/index.html` (home view + `#pricing` view). No build step. Netlify publishes `site/` on every push to `main`.
+- Logo: owner-supplied SVG (FOUNDING in a dashed square), inlined as the #fp-logo symbol and drawn from paths. Do not change its lettering, shape or font when restyling the site.
 - Fonts: Dela Gothic One (headings), Plus Jakarta Sans (everything else). Colours: stone #e7e4df, ink #141210, brick #c8371e, white.
 - Text not yet supplied by the owner stays lorem ipsum; images are plain placeholder boxes. Never put made-up claims, testimonials or case studies live.
 - Pricing figures are PayAnywhere's published rates, marked as placeholders until the owner confirms theirs.
