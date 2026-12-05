@@ -52,6 +52,7 @@ footer .logo .mark{height:64px}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:1}
 .menu>li>button,.menu>li>a{font:500 15px var(--body);color:var(--ink);background:none;border:0;padding:0 12px;min-height:44px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
 .menu>li>button:hover,.menu>li.open>button,.menu>li>a:hover,.menu>li>a[aria-current=page],.menu>li>button[aria-current=page]{background:var(--stone)}
+.menu>li>button.inert{cursor:default}
 .menu>li>button svg{transition:transform .2s}.menu>li.open>button svg{transform:rotate(180deg)}
 .acts{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .login{font-weight:500;font-size:15px;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:999px}
@@ -217,7 +218,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
 .cta p{margin:16px auto 28px;max-width:56ch;opacity:.9;font-size:17px}
 .cta .btn{background:#fff;color:#141210;border-color:#fff}
 footer{background:light-dark(#141210,#0e0d0b);color:#e9e5df;padding:64px 0 28px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(5,minmax(0,1fr));gap:28px}
 footer .flink{background:none;border:0;padding:0;color:#b5aea5;font:inherit;font-size:14px;cursor:pointer;text-align:left}footer .flink:hover{color:#fff}
 footer h4{margin:0 0 12px;font-size:15px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -469,10 +470,12 @@ const menus=[
   ['Software','Invoices, inventory, reporting, Tap to Pay and more.','#software'],
   ['Hardware','Smart point of sale, smart terminals and mobile readers.','#hardware']]},
  {k:'services',n:'Always Included Services',t:'Duis aute irure dolor in reprehenderit in voluptate velit.',items:L.map((l,i)=>[l,D[i]])},
- {k:'pricing',n:'Pricing',demo:true}];
+ {k:'pricing',n:'Pricing',demo:true},
+ {k:'company',n:'Company',ext:true}];
+const LINKEDIN_URL=''; /* Company opens this in a new tab once set */
 const chev='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 const menu=document.getElementById('menu');
-menu.innerHTML=menus.map(m=>m.demo?`<li><button data-demo data-view="${m.k}">${m.n}</button></li>`:m.href?`<li><a href="${m.href}" data-view="${m.k}">${m.n}</a></li>`:
+menu.innerHTML=menus.map(m=>m.ext?(LINKEDIN_URL?`<li><a href="${LINKEDIN_URL}" target="_blank" rel="noopener">${m.n}</a></li>`:`<li><button type="button" class="inert">${m.n}</button></li>`):m.demo?`<li><button data-demo data-view="${m.k}">${m.n}</button></li>`:m.href?`<li><a href="${m.href}" data-view="${m.k}">${m.n}</a></li>`:
  `<li class="has"><button aria-expanded="false" aria-controls="m-${m.k}">${m.n}${chev}</button>
  <div class="mega" id="m-${m.k}"><div class="mega-in">
   <div class="lede"><h3>${m.n}</h3><p>${m.t}</p></div>
@@ -584,8 +587,9 @@ const fcols=[
  ['Software',SW.slice(0,5).map(([n])=>[n,'#sw-'+slug(n)]).concat([['All software','#software']])],
  ['Hardware',HW.map(([n])=>[n,'#hw-'+slug(n)])],
  ['Always Included Services',L.slice(0,5).map(n=>[n,'#top'])],
- ['Pricing',[['See pricing',null]]]];
-document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>u?`<li><a href="${u}">${n}</a></li>`:`<li><button class="flink" data-demo>${n}</button></li>`).join('')}</ul></div>`).join(''));
+ ['Pricing',[['See pricing',null]]],
+ ['Company',[['LinkedIn','ext']]]];
+document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>u==='ext'?(LINKEDIN_URL?`<li><a href="${LINKEDIN_URL}" target="_blank" rel="noopener">${n}</a></li>`:`<li><span class="flink">${n}</span></li>`):u?`<li><a href="${u}">${n}</a></li>`:`<li><button class="flink" data-demo>${n}</button></li>`).join('')}</ul></div>`).join(''));
 
 /* demo drawer */
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),form=document.getElementById('lead'),done=document.getElementById('done');
