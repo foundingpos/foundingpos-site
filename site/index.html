@@ -466,7 +466,7 @@ const menus=[
  {k:'product',n:'Product',t:'Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.',items:[
   ['Software','Invoices, inventory, reporting, Tap to Pay and more.','#software'],
   ['Hardware','Smart point of sale, smart terminals and mobile readers.','#hardware']]},
- {k:'services',n:'Services',t:'Duis aute irure dolor in reprehenderit in voluptate velit.',items:L.map((l,i)=>[l,D[i]])},
+ {k:'services',n:'Always Included Services',t:'Duis aute irure dolor in reprehenderit in voluptate velit.',items:L.map((l,i)=>[l,D[i]])},
  {k:'pricing',n:'Pricing',href:'#pricing'},
  {k:'company',n:'Company',t:'Excepteur sint occaecat cupidatat non proident, sunt in culpa.',items:[
   ['Reliability & Stability',D[0]],['Integrations',D[1]],['Learn',D[2]]]}];
@@ -583,7 +583,7 @@ document.getElementById('next').addEventListener('click',()=>cards.scrollBy({lef
 const fcols=[
  ['Software',SW.slice(0,5).map(([n])=>[n,'#sw-'+slug(n)]).concat([['All software','#software']])],
  ['Hardware',HW.map(([n])=>[n,'#hw-'+slug(n)])],
- ['Services',L.slice(0,5).map(n=>[n,'#top'])],
+ ['Always Included Services',L.slice(0,5).map(n=>[n,'#top'])],
  ['Pricing',[['See pricing','#pricing']]],
  ['Company',[['Reliability & Stability','#top'],['Integrations','#top'],['Learn','#top']]]];
 document.getElementById('fgrid').insertAdjacentHTML('beforeend',fcols.map(([h,ls])=>`<div><h4>${h}</h4><ul>${ls.map(([n,u])=>`<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>`).join(''));
