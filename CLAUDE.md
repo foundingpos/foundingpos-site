@@ -1,0 +1,9 @@
+# Founding POS website: notes for Claude
+
+- Single static page: `site/index.html` (home view + `#pricing` view). No build step. Netlify publishes `site/` on every push to `main`.
+- Fonts: Dela Gothic One (headings), Plus Jakarta Sans (everything else). Colours: stone #e7e4df, ink #141210, brick #c8371e, white.
+- Text not yet supplied by the owner stays lorem ipsum; images are plain placeholder boxes. Never put made-up claims, testimonials or case studies live.
+- Pricing figures are PayAnywhere's published rates, marked as placeholders until the owner confirms theirs.
+- Demo form posts to an Apps Script web app (SUBMIT_URL) that appends to the "Website Submissions" sheet. The form has a honeypot field (`website`) and a 3-second minimum; bots are dropped client-side.
+- Address suggestions use Google Places API (New) via MAPS_KEY; the key is restricted to foundingpos.com, www.foundingpos.com and foundingpos.netlify.app.
+- `<meta name="robots" content="noindex, nofollow">` stays until launch; remove it when real content is in.
